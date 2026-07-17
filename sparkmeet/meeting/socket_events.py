@@ -76,33 +76,33 @@ async def validate_meeting(sid, data):
     current_dateTime = datetime.now()
     meeting_end = meeting_dateTime + timedelta(hours=3)
     
-    if current_dateTime < meeting_dateTime:
-        await sio.emit(
-            "validation_result",
-            {
-                "success": False,
-                "code": "MEETING_NOT_STARTED",
-                "error": "Meeting has not started yet"
-            },
-            # to=sid
-            room=sid
-            )
-        await sio.disconnect(sid)
-        return
+    # if current_dateTime < meeting_dateTime:
+    #     await sio.emit(
+    #         "validation_result",
+    #         {
+    #             "success": False,
+    #             "code": "MEETING_NOT_STARTED",
+    #             "error": "Meeting has not started yet"
+    #         },
+    #         # to=sid
+    #         room=sid
+    #         )
+    #     await sio.disconnect(sid)
+    #     return
     
-    if current_dateTime > meeting_end:
-        await sio.emit(
-            "validation_result",
-            {
-                "success": False,
-                "code": "MEETING_EXPIRED",
-                "error": "Meeting has expired"
-            },
-            # to=sid
-            room=sid
-            )
-        await sio.disconnect(sid)
-        return
+    # if current_dateTime > meeting_end:
+    #     await sio.emit(
+    #         "validation_result",
+    #         {
+    #             "success": False,
+    #             "code": "MEETING_EXPIRED",
+    #             "error": "Meeting has expired"
+    #         },
+    #         # to=sid
+    #         room=sid
+    #         )
+    #     await sio.disconnect(sid)
+    #     return
     
     await sio.emit(
         "validation_result",
