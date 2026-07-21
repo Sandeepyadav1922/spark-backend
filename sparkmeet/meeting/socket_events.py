@@ -259,12 +259,16 @@ async def join_room(sid, data):
     #             "code": "MEETING_NOT_STARTED",
     #             "error": "Meeting has not started yet"
     #         },
+    #         # to=sid
     #         room=sid
     #         )
     #     await sio.disconnect(sid)
     #     return
     
+
     # if current_dateTime > meeting_end_time:
+
+    # if current_dateTime > meeting_end:
     #     await sio.emit(
     #         "validation_result",
     #         {
@@ -272,6 +276,7 @@ async def join_room(sid, data):
     #             "code": "MEETING_EXPIRED",
     #             "error": "Meeting has expired"
     #         },
+    #         # to=sid
     #         room=sid
     #         )
     #     await sio.disconnect(sid)
