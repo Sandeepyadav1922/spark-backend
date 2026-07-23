@@ -306,7 +306,9 @@ async def join_room(sid, data):
     rooms[room_id]["participants"][sid] = {
         "userId": user_id,
         "username": username,
-        "isOwner": is_Owner
+        "isOwner": is_Owner,
+        "cameraOn": True,
+        "micOn": True
     }
 
     existing_users = []
@@ -319,7 +321,9 @@ async def join_room(sid, data):
             "socketId": participant_sid,
             "userId": participant_data["userId"],
             "username": participant_data["username"],
-            "isOwner": participant_data["isOwner"]
+            "isOwner": participant_data["isOwner"],
+            "cameraOn": participant_data["cameraOn"],
+            "micOn": participant_data["micOn"]
         })
 
     await sio.enter_room(
@@ -341,7 +345,7 @@ async def join_room(sid, data):
             "owner_joined",
             {
                 "socketId": sid,
-                "userId": user_id,  
+                "userId": user_id,
                 "username": username,
                 "isOwner": is_Owner,
                 "ownerJoined": rooms[room_id]["ownerJoined"],
@@ -466,6 +470,7 @@ async def ice_candidate(sid, data):
 async def camera_toggle(sid, data):
     
     room_id=data["roomId"]
+    rooms[room_id]["participants"][sid]["cameraOn"] = data["cameraOn"]
 
     await sio.emit(
         "camera_toggle",
@@ -478,6 +483,22 @@ async def camera_toggle(sid, data):
         skip_sid=sid,
         )
 
+@sio.on("mic_toggle")
+async def camera_toggle(sid, data):
+    
+    room_id = data["roomId"]
+    rooms[room_id]["participants"][sid]["micOn"] = data["micOn"]
+
+    await sio.emit(
+        "mic_toggle",
+        {
+            "socketId": sid,
+            "cameraOn": data["micOn"],
+            "username": data["username"]
+        },
+        room=room_id,
+        skip_sid=sid,
+        )
 
 @sio.event
 async def disconnect(sid, reason):
